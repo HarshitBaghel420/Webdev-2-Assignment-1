@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+  </head>
+  <body>
+    <h1>Todo List</h1>
+
+    <input type="text" id="todoInput" placeholder="Enter a todo" />
+    <button onclick="addTodo()">Add</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+      function addTodo() {
+        const input = document.getElementById("todoInput");
+        const todoText = input.value.trim();
+
+        if (todoText === "") {
+          alert("Please enter a todo");
+          return;
+        }
+
+        const list = document.getElementById("todoList");
+        const li = document.createElement("li");
+        li.textContent = todoText;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.onclick = function () {
+          li.remove();
+        };
+
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+        input.value = "";
+      }
+
+      document
+        .getElementById("todoInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            addTodo();
+          }
+        });
+    </script>
+  </body>
+</html>
